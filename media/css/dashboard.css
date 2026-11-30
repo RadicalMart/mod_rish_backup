@@ -45,12 +45,16 @@
     width: 16%;
 }
 
-[data-rish-backup] [data-rish-cloud] .rish-backup-table {
-    min-width: 55rem;
+[data-rish-backup] [data-rish-cloud] .rish-backup-table th:first-child {
+    width: 30%;
+}
+
+[data-rish-backup] [data-rish-cloud] .rish-backup-table th:nth-child(2) {
+    width: 18%;
 }
 
 [data-rish-backup] [data-rish-cloud] .rish-backup-table th:nth-child(3) {
-    width: 10rem;
+    width: 26%;
 }
 
 [data-rish-backup] .rish-backup-table th,
@@ -67,6 +71,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+[data-rish-backup] [data-rish-cloud] .rish-backup-table th,
+[data-rish-backup] [data-rish-cloud] .rish-backup-table td {
+    overflow-wrap: anywhere;
+}
+
 [data-rish-backup] .rish-backup-table .rish-backup-actions {
     flex-wrap: nowrap;
 }
@@ -75,14 +84,14 @@
     white-space: nowrap;
 }
 
+[data-rish-backup] [data-rish-cloud] .rish-backup-table .btn {
+    white-space: normal;
+}
+
 [data-rish-backup] .rish-backup-status {
     margin: .5rem 0 0;
     color: var(--secondary-color, var(--bs-secondary-color, inherit));
     font-size: .875rem;
-}
-
-[data-rish-backup] [data-rish-cloud-row-status][data-state="ready"] {
-    white-space: nowrap;
 }
 
 [data-rish-backup] .rish-backup-status[data-state="failed"] {
@@ -92,6 +101,17 @@
 [data-rish-backup] .rish-backup-status[data-state="queued"],
 [data-rish-backup] .rish-backup-status[data-state="running"] {
     color: var(--body-color, var(--bs-body-color, inherit));
+}
+
+/* Atum's hover and focus rules also match the popover appended to body. */
+body > .popover.rish-backup-size-popover {
+    inline-size: var(--popover-max-width, var(--bs-popover-max-width, 276px));
+    max-inline-size: calc(100vw - 2rem);
+    transition: none;
+}
+
+body > .popover.rish-backup-size-popover:not(.show) {
+    display: none;
 }
 
 @media (max-width: 575.98px) {

@@ -24,6 +24,26 @@ if (!$directoryAvailable) :
     <?php
     return;
 endif;
+
+HTMLHelper::_('bootstrap.popover', '[data-rish-backup] [data-rish-size-help]', [
+    'boundary' => 'clippingParents',
+    'container' => 'body',
+    'customClass' => 'rish-backup-size-popover',
+    'html' => false,
+    'placement' => 'auto',
+    'trigger' => 'click',
+]);
+
+$renderSizeHeading = static function () use ($escape): void {
+    ?>
+    <th scope="col">
+        <?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_SIZE')) ?>
+        <button type="button" class="btn btn-sm btn-link px-1 py-0 align-baseline" data-rish-size-help
+            data-bs-content="<?= $escape(Text::_('MOD_RISH_BACKUP_SIZE_HELP')) ?>"
+            aria-label="<?= $escape(Text::_('MOD_RISH_BACKUP_SIZE_HELP_LABEL')) ?>">?</button>
+    </th>
+    <?php
+};
 ?>
 <div class="p-3" data-rish-backup
     data-endpoint="<?= $escape($ajaxUrl) ?>"
@@ -56,7 +76,7 @@ endif;
                     <thead>
                         <tr>
                             <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_DATE')) ?></th>
-                            <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_SIZE')) ?></th>
+                            <?php $renderSizeHeading(); ?>
                             <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_ACTIONS')) ?></th>
                             <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_CLOUD_STATUS')) ?></th>
                         </tr>
@@ -101,7 +121,7 @@ endif;
                 <thead>
                     <tr>
                         <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_DATE')) ?></th>
-                        <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_SIZE')) ?></th>
+                        <?php $renderSizeHeading(); ?>
                         <th scope="col"><?= $escape(Text::_('MOD_RISH_BACKUP_EXPORT_ACTIONS')) ?></th>
                     </tr>
                 </thead>

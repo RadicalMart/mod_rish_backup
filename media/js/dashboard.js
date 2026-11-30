@@ -9,25 +9,47 @@ import JoomlaDialog from 'joomla.dialog';
     const cloudRefreshCooldown = 30;
     const queueWarningAge = 300;
     const activeStates = new Set(['queued', 'running']);
-    const sizeUnits = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'petabyte'];
-
-    const formatSize = (bytes) => {
-        const unit = Math.min(Math.floor(Math.log10(bytes) / 3), sizeUnits.length - 1);
-
-        return new Intl.NumberFormat(undefined, {
-            style: 'unit',
-            unit: sizeUnits[unit],
-            maximumFractionDigits: 1,
-        }).format(bytes / 1000 ** unit);
-    };
+    const sizeFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+    const describedSizeHelpButtons = '[data-rish-backup] [data-rish-size-help][aria-describedby]';
 
     const formatTimestamp = (timestamp, options) => {
         const date = new Date(timestamp * 1000);
         return timestamp && !Number.isNaN(date.valueOf()) ? date.toLocaleString(undefined, options) : '';
     };
 
+    const getOpenSizePopover = (button) => {
+        const popover = document.getElementById(button.getAttribute('aria-describedby'));
+        return popover?.classList.contains('show') ? popover : null;
+    };
+
+    document.addEventListener('click', (event) => {
+        for (const button of document.querySelectorAll(describedSizeHelpButtons)) {
+            const popover = getOpenSizePopover(button);
+
+            if (popover && !button.contains(event.target) && !popover.contains(event.target)) {
+                window.bootstrap.Popover.getInstance(button)?.hide();
+            }
+        }
+    }, { capture: true });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) {
+            return;
+        }
+
+        for (const button of document.querySelectorAll(describedSizeHelpButtons)) {
+            if (getOpenSizePopover(button)) {
+                window.bootstrap.Popover.getInstance(button)?.hide();
+                button.focus({ preventScroll: true });
+                event.preventDefault();
+                return;
+            }
+        }
+    });
+
     for (const dashboard of document.querySelectorAll('[data-rish-backup]')) {
         const labels = JSON.parse(dashboard.dataset.labels);
+        const sizeUnits = labels.sizeUnits;
         const alert = dashboard.querySelector('[data-rish-error]');
         const disabled = dashboard.querySelector('[data-rish-disabled]');
         const queueWarning = dashboard.querySelector('[data-rish-queue-warning]');
@@ -58,6 +80,17 @@ import JoomlaDialog from 'joomla.dialog';
         let previousBackup;
         let previousLocalJobs;
         let refreshAfterBackup = 0;
+
+        const formatSize = (bytes) => {
+            let unit = 0;
+
+            while (bytes >= 1024 && unit < sizeUnits.length - 1) {
+                bytes /= 1024;
+                unit++;
+            }
+
+            return `${sizeFormatter.format(bytes)}\u00a0${sizeUnits[unit]}`;
+        };
 
         const request = async (action, method, id, signal) => {
             const url = new URL(dashboard.dataset.endpoint, window.location.href);

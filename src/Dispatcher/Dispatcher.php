@@ -69,12 +69,12 @@ class Dispatcher extends AbstractModuleDispatcher
         $assets->registerAndUseStyle(
             'mod_rish_backup.dashboard',
             'mod_rish_backup/dashboard.css',
-            ['version' => '1.5.1.4']
+            ['version' => '1.5.1.6']
         );
         $assets->registerAndUseScript(
             'mod_rish_backup.dashboard',
             'mod_rish_backup/dashboard.js',
-            ['version' => '1.5.3.1'],
+            ['version' => '1.5.3.3'],
             ['type' => 'module'],
             ['messages', 'joomla.dialog']
         );
@@ -88,6 +88,10 @@ class Dispatcher extends AbstractModuleDispatcher
             $labels[$state] = Text::_('MOD_RISH_BACKUP_STATE_' . strtoupper($state));
         }
 
+        $labels['sizeUnits'] = array_map(
+            static fn (string $unit): string => Text::_('MOD_RISH_BACKUP_SIZE_' . $unit),
+            ['B', 'KIB', 'MIB', 'GIB', 'TIB', 'PIB']
+        );
         $labels['error'] = Text::_('MOD_RISH_BACKUP_ERROR_NETWORK');
         $labels['confirmDelete'] = Text::_('MOD_RISH_BACKUP_CONFIRM_DELETE');
         $labels['downloadArchive'] = Text::_('MOD_RISH_BACKUP_DOWNLOAD_LABEL');
