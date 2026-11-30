@@ -35,4 +35,7 @@
             </fieldset>
         </fields>
     </config>
+    <updateservers>
+        <server type="extension" priority="1" name="RISH Backup (SovMart)">https://sovmart.ru/updates/e4/cb/e4cbfb3b-b0e1-4983-a8f3-3c4506694ea4/joomla-extension/extension.xml</server>
+    </updateservers>
 </extension>
